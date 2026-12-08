@@ -1,6 +1,6 @@
 {
   "name": "korean-realestate-registry",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "부동산 등기부등본을 검색하고 열람·발급(PDF)하는 Node.js 라이브러리 | Search Korean real estate registry records and request viewing or issuance as PDF.",
   "keywords": [
     "korean",
