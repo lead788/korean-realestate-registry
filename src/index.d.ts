@@ -24,6 +24,8 @@ export interface SearchRealestateRegistryInput {
 	query?: string;
 	/** 지번·주소·고유번호를 1~50건 담은 배열입니다. 각 항목은 `query`와 같은 규칙(2~120자)을 따르고, 50건을 넘는 항목은 무시합니다. 보내기 전에 중복을 꼭 제거하세요. 같은 주소를 두 번 넣으면 두 번 검색하고 같은 결과를 순서대로 돌려주며, 과금도 검색어 건수만큼(P × 건수) 정상 청구됩니다(중복 제거·환불 없음). `query`와 함께 보내면 `queries`를 씁니다. 응답은 `data.queries[]`에 검색어별 결과가 순서대로 옵니다. 지번은 시·도 명칭을 넣어 보내고, 결과가 비면 시·도를 빼거나 동과 번지를 띄운 형태로 다시 보내세요. 예: `["광주광역시 광산구 송대동 13-1","서울특별시 중구 세종대로 110"]` */
 	queries?: object[];
+	/** 쪽 번호(1~50, 기본 1)입니다. 쪽당 10건이며 `query`(단건) 검색에만 적용됩니다. 응답의 `data.has_next`가 `true`이면 다음 쪽이 있습니다. 전체 쪽수를 넘는 번호는 400(`REGISTRY_BAD_REQUEST`, 요금 차감 없음)입니다. 쪽을 넘겨 호출해도 검색어는 같게 보내야 합니다. 부동산고유번호 검색은 결과가 1건이라 쪽이 없습니다. */
+	page?: number;
 }
 /** 부동산 등기 검색 */
 export function searchRealestateRegistry(input: SearchRealestateRegistryInput, options?: ApickOptions): Promise<ApickResponse>;
