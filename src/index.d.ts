@@ -47,6 +47,10 @@ export interface RequestRealestateRegistryInput {
 	publish_resident_no?: boolean;
 	/** 같은 요청을 두 번 발급·과금하지 않도록 막는 키(8~128자)입니다. 네트워크 오류로 다시 보낼 때 같은 값을 쓰면 추가 과금 없이 기존 작업의 PDF를 돌려줍니다. 생략해도 같은 요청을 다시 보내면 기존 작업을 그대로 돌려주며, 새로 발급받으려면 새 키를 보내세요. */
 	idempotency_key?: string;
+	/** 같은 날 동일 조건 캐싱을 끄고 실제로 다시 발급받을지 여부입니다. 기본값은 `false`(캐싱 켜짐)입니다. 같은 날 캐시된 PDF가 아닌 새 발급본으로 다시 확인하려면 `true`를 반드시 보내세요. 정가로 청구됩니다. */
+	no_cache?: boolean;
+	/** 공동담보목록을 뺄 때 `{ joint_collateral: false }` 를 보냅니다. 목록이 온라인 발급 한도를 넘을 때만 빼고 발급하며, 기본은 포함입니다. */
+	extras?: unknown;
 }
 /** 부동산 등기 열람·발급 접수 */
 export function requestRealestateRegistry(input: RequestRealestateRegistryInput, options?: ApickOptions): Promise<ApickResponse>;
