@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.8
+
+- `publish_resident_no` 는 `false` 만 가능합니다. `true` 는 400 으로 거절되며 차감되지 않습니다.
+- `publish_resident_no: true` is now rejected with HTTP 400 and no charge.
+
 ## 1.0.7
 
 - 등기 기록이 너무 많아 실패할 때 공동담보목록을 빼고 다시 접수하는 입력을 추가했습니다: `extras: { joint_collateral: false }`.

@@ -223,7 +223,7 @@ console.log(result);
 | `usage` | string | 선택 / Optional | `view`(열람) 또는 `issue`(발급). 기본 `view`. | `view` (view) or `issue` (issue). Default `view`. |
 | `record_scope` | string | 선택 / Optional | `all`(전부) / `part`(일부). 기본 `all`. | `all` (everything) / `part` (partial). Default `all`. |
 | `include_cancelled` | boolean | 선택 / Optional | 말소사항 포함 여부입니다. 기본 `true`. | Whether to include cancelled entries. Default `true`. |
-| `publish_resident_no` | boolean | 선택 / Optional | 주민등록번호 공개 여부입니다. 기본 `false`. | Whether to reveal the resident registration number. Default `false`. |
+| `publish_resident_no` | boolean | 선택 / Optional | 주민등록번호 비공개 발급만 됩니다. `false`만 가능하며 `true`는 400 오류(차감 없음)입니다. | Only `false` is accepted. `true` is rejected with HTTP 400 and no charge. |
 | `idempotency_key` | string | 선택 / Optional | 같은 요청을 두 번 발급·과금하지 않도록 막는 키(8~128자)입니다. 네트워크 오류로 다시 보낼 때 같은 값을 쓰면 추가 과금 없이 기존 작업의 PDF를 돌려줍니다. 생략해도 같은 요청을 다시 보내면 기존 작업을 그대로 돌려주며, 새로 발급받으려면 새 키를 보내세요. | Key (8~128 characters) that prevents the same request from being issued and billed twice. Resending with the same value after a network error returns the PDF of the existing job without extra charge. Even if omitted, resending the same request returns the existing job as is; to get a new issuance, send a new key. |
 | `no_cache` | boolean | 선택 / Optional | 같은 날 동일 조건 캐싱을 끄고 실제로 다시 발급받을지 여부입니다. 기본값은 `false`(캐싱 켜짐)입니다. 같은 날 캐시된 PDF가 아닌 새 발급본으로 다시 확인하려면 `true`를 반드시 보내세요. 정가로 청구됩니다. | - |
 | `extras` | object | 선택 / Optional | 공동담보목록을 뺄 때 `{ joint_collateral: false }` 를 보냅니다. 목록이 온라인 발급 한도를 넘을 때만 빼고 발급하며, 기본은 포함입니다. | Send `{ joint_collateral: false }` to leave out the joint collateral list. It is dropped only when it exceeds the online issuance limit; included by default. |
